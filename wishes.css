@@ -1,0 +1,1073 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #050b1b;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .65;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white, transparent),
+    radial-gradient(2px 2px at 80% 30%, white, transparent),
+    radial-gradient(1px 1px at 40% 70%, white, transparent),
+    radial-gradient(2px 2px at 65% 85%, white, transparent),
+    radial-gradient(1px 1px at 90% 65%, white, transparent);
+  background-size: 180px 180px;
+  animation: starMove 20s linear infinite;
+}
+
+@keyframes starMove {
+  to { transform: translateY(-180px); }
+}
+
+.ambient {
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .17;
+  pointer-events: none;
+}
+
+.ambient-one {
+  background: #246cff;
+  top: 5%;
+  left: -120px;
+}
+
+.ambient-two {
+  background: #d99b54;
+  bottom: 0;
+  right: -120px;
+}
+
+.page {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100vh;
+  padding: 55px 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.wish-section,
+.friend-section,
+.finish-section {
+  width: 100%;
+  max-width: 550px;
+  text-align: center;
+  animation: fadeUp .9s ease both;
+}
+
+.eyebrow {
+  color: #d8b477;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+h1 {
+  margin-top: 17px;
+  font-size: clamp(32px, 8vw, 48px);
+  font-weight: normal;
+  color: #f7e7c9;
+}
+
+h1 span {
+  color: #e5b7c5;
+}
+
+.intro,
+.friend-intro {
+  max-width: 390px;
+  margin: 15px auto 0;
+  color: #aebbd1;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.heart-stage {
+  width: min(88vw, 390px);
+  height: min(75vw, 330px);
+  max-height: 330px;
+  position: relative;
+  margin: 35px auto 10px;
+}
+
+.heart-line {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+  background:
+    radial-gradient(ellipse at 50% 43%, #e6a8c422, transparent 60%);
+  pointer-events: none;
+}.heart-stage {
+  position: relative;
+  width: min(88vw, 390px);
+  height: min(78vw, 340px);
+  max-height: 340px;
+  margin: 35px auto 10px;
+}
+
+.heart-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  filter: drop-shadow(0 0 8px #d98eae);
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
+
+.heart-stage.complete .heart-outline {
+  opacity: 0.85;
+}
+
+.heart-node {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%) scale(.3);
+  border: 1px solid #d6a0b5;
+  border-radius: 50%;
+  background: #111b33;
+  color: #f0bfd2;
+  font-size: 28px;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 0 15px #d98eae33;
+  transition: background .4s ease, box-shadow .4s ease;
+}
+
+.heart-node.visible {
+  opacity: 1;
+  pointer-events: auto;
+  animation: heartAppear .65s ease forwards;
+}
+
+.heart-node.done {
+  color: white;
+  background: #a34f75;
+  border-color: #ffd6e6;
+  box-shadow: 0 0 22px #e99cbd;
+}
+
+.heart-node.next {
+  animation: heartbeat 1.2s infinite;
+}
+
+@media (max-width: 380px) {
+  .heart-stage {
+    width: 88vw;
+    height: 77vw;
+  }
+
+  .heart-node {
+    width: 38px;
+    height: 38px;
+    font-size: 24px;
+  }
+}
+
+.heart-stage.complete .heart-line {
+  opacity: 1;
+}
+
+.heart-node {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%) scale(.35);
+  width: 48px;
+  height: 48px;
+  border: 1px solid #b98b64;
+  border-radius: 50%;
+  color: #d9a9bd;
+  background: #111b33;
+  font-size: 29px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 0 18px #d8a5bd22;
+  transition: opacity .6s ease, transform .6s ease,
+    background .3s ease, box-shadow .3s ease;
+}
+
+.heart-node.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+  animation: heartAppear .65s ease both;
+}
+
+.heart-node.done {
+  color: #fff0f4;
+  background: #9c526f;
+  border-color: #f0c5d2;
+  box-shadow: 0 0 24px #dc8eae88;
+}
+
+.heart-node.next {
+  animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartAppear {
+  0% { transform: translate(-50%, -50%) scale(0); }
+  70% { transform: translate(-50%, -50%) scale(1.2); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes heartbeat {
+  50% { box-shadow: 0 0 28px #e8a7c9aa; }
+}
+
+.progress {
+  color: #d6b477;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 12px;
+}
+
+.instruction {
+  color: #9eacc4;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.message-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #020612d9;
+  backdrop-filter: blur(9px);
+}
+
+.message-overlay.show {
+  display: flex;
+  animation: fadeIn .4s ease;
+}
+
+.message-card {
+  width: 100%;
+  max-width: 390px;
+  padding: 35px 25px;
+  text-align: center;
+  border: 1px solid #b78d5c;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #14223e, #091329);
+  box-shadow: 0 0 45px #d7a75a22;
+  animation: fadeUp .5s ease;
+}
+
+.message-heart {
+  font-size: 48px;
+  color: #e4b3c6;
+  margin: 18px 0;
+  text-shadow: 0 0 22px #e6a9c9;
+}
+
+.message-card h2 {
+  color: #f5dfbd;
+  font-size: 25px;
+  font-weight: normal;
+  margin-bottom: 14px;
+}
+
+.message-card > p:not(.eyebrow) {
+  color: #c2cce0;
+  font-size: 14px;
+  line-height: 1.9;
+  min-height: 75px;
+}
+
+.gold-button {
+  border: 1px solid #c9a36b;
+  background: linear-gradient(110deg, #c49b60, #e0c18d);
+  color: #101a2e;
+  padding: 14px 22px;
+  margin-top: 25px;
+  border-radius: 4px;
+  letter-spacing: 1.5px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.gold-button span {
+  margin-left: 10px;
+}
+
+.friend-section,
+.finish-section {
+  display: none;
+}
+
+.friend-section.show,
+.finish-section.show {
+  display: block;
+}
+
+.friend-section h2,
+.finish-section h2 {
+  font-size: clamp(30px, 7vw, 42px);
+  font-weight: normal;
+  color: #f3dfbd;
+  margin-top: 17px;
+}
+
+.question-card {
+  margin: 30px auto 0;
+  max-width: 450px;
+  padding: 25px 20px;
+  border: 1px solid #7e6a54;
+  border-radius: 9px;
+  background: #111d34d9;
+}
+
+.question {
+  color: #f2dfc0;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.honest-note {
+  color: #aab7cd;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 14px 0 20px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 135px;
+  resize: vertical;
+  border: 1px solid #596985;
+  border-radius: 5px;
+  padding: 14px;
+  background: #081329;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #d5ad72;
+}
+
+textarea::placeholder {
+  color: #8290a8;
+}
+
+.form-status {
+  min-height: 18px;
+  color: #e8c994;
+  font-size: 12px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.submit-button {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.skip-button {
+  display: block;
+  margin: 19px auto 0;
+  border: none;
+  background: transparent;
+  color: #aebbd0;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.skip-button:hover {
+  color: #f3d7a8;
+}
+
+.finish-heart {
+  font-size: 75px;
+  color: #e9b2c7;
+  text-shadow: 0 0 35px #e9a9c7;
+  margin-bottom: 22px;
+  animation: heartbeat 1.5s infinite;
+}
+
+.finish-section > p:not(.eyebrow) {
+  margin-top: 18px;
+  color: #b6c2d7;
+  line-height: 1.8;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 380px) {
+  .heart-node {
+    width: 42px;
+    height: 42px;
+    font-size: 25px;
+  }
+
+  .heart-stage {
+    height: 280px;
+  }
+}
+
+
+
+/* =================================
+   FINAL CHAPTER - COMPLETE DESIGN
+================================= */
+
+/* Main layout */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.page > section {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* Hide inactive sections */
+.diary-intro,
+.diary-section,
+.greeting-section {
+  display: none;
+}
+
+.diary-intro.show {
+  display: flex !important;
+}
+
+.diary-section.show,
+.greeting-section.show {
+  display: block !important;
+}
+
+/* ===== DIARY INTRO ===== */
+
+#diaryIntro {
+  min-height: 100vh;
+  width: 100%;
+  padding: 35px 20px;
+  background:
+    radial-gradient(ellipse at center, #172541, #080e1c 55%, #000);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#diaryIntro .eyebrow {
+  color: #d8b477;
+  letter-spacing: 5px;
+}
+
+#diaryIntro h2 {
+  color: #f7e7c9;
+  font-size: 36px;
+  font-weight: normal;
+  margin-top: 18px;
+}
+
+#diaryIntro .intro-subtitle {
+  color: #aebbd1;
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 1.8;
+}
+
+.diary-open-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: none;
+  background: transparent;
+  margin: 35px auto 20px;
+  cursor: pointer;
+}
+
+.diary-book-icon {
+  width: 190px;
+  height: 255px;
+  border: 2px solid #d1aa70;
+  border-radius: 8px 17px 17px 8px;
+  background:
+    linear-gradient(110deg, #080e1c, #243b60 50%, #101c33);
+  box-shadow:
+    inset 8px 0 10px #0009,
+    inset -3px 0 5px #e8c58c33,
+    0 0 35px #d7a75a55,
+    0 20px 50px #000b;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.diary-book-icon::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #c49b60;
+}
+
+.book-star,
+.book-heart {
+  color: #f0d29d;
+  font-size: 28px;
+}
+
+.book-title {
+  color: #f0d5a5;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  letter-spacing: 5px;
+  line-height: 1.5;
+  text-align: center;
+  margin: 15px 0;
+}
+
+.book-line {
+  width: 65px;
+  height: 1px;
+  background: #d1aa70;
+}
+
+.open-hint {
+  color: #e5c18a;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-top: 22px;
+  animation: heartbeat 1.5s infinite;
+}
+
+.intro-footer {
+  color: #aebbd1;
+  font-size: 12px;
+  margin-top: 15px;
+  font-style: italic;
+}
+
+/* ===== DIARY HEADING ===== */
+
+.diary-section {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 30px 15px;
+  animation: fadeUp .8s ease both;
+}
+
+.diary-heading h2 {
+  color: #f7e7c9;
+  font-size: 34px;
+  font-weight: normal;
+  margin-top: 15px;
+}
+
+.diary-heading > p:last-child {
+  color: #aebbd1;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* ===== DIARY BOOK ===== */
+
+.diary-book {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  min-height: 430px;
+  margin: 30px auto 15px;
+  padding: 12px;
+  border: 2px solid #b58b59;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #172744, #09152b);
+  box-shadow: 0 15px 50px #0009,
+              0 0 30px #d7a75a22;
+  perspective: 1200px;
+  overflow: hidden;
+}
+
+.diary-page {
+  display: none;
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+  padding: 28px 22px;
+  text-align: left;
+  color: #29334a;
+  border: 1px solid #d0b98e;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      #fff9eb 0px,
+      #fff9eb 31px,
+      #e9dcc5 32px
+    );
+  box-shadow: inset 0 0 25px #9c795022;
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+
+.diary-page.active {
+  display: block;
+}
+
+.diary-number {
+  color: #a37b48;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-align: right;
+}
+
+.diary-page h2 {
+  color: #79505b;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: normal;
+  text-align: center;
+  margin: 22px 0;
+}
+
+.diary-message {
+  color: #39445b;
+  font-family: Georgia, "Noto Serif Bengali", serif;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.diary-message p {
+  margin-bottom: 13px;
+}
+
+.diary-sign {
+  color: #916a48;
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: right;
+  margin-top: 22px;
+}
+
+.diary-page-count {
+  color: #d8b477;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin: 15px 0;
+}
+
+/* Page turning */
+.diary-page.page-turn-next {
+  animation: pageFlipNext .7s ease both;
+}
+
+.diary-page.page-turn-prev {
+  animation: pageFlipPrev .7s ease both;
+}
+
+@keyframes pageFlipNext {
+  0% {
+    opacity: 0;
+    transform: rotateY(-65deg);
+  }
+  60% {
+    opacity: 1;
+    transform: rotateY(12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0);
+  }
+}
+
+@keyframes pageFlipPrev {
+  0% {
+    opacity: 0;
+    transform: rotateY(65deg);
+  }
+  60% {
+    opacity: 1;
+    transform: rotateY(-12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0);
+  }
+}
+
+/* Diary buttons */
+.diary-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.diary-button {
+  padding: 13px 17px;
+  border: 1px solid #b58b59;
+  border-radius: 4px;
+  background: #14233d;
+  color: #f2dfc0;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.diary-button:disabled {
+  opacity: .35;
+}
+
+/* ===== FINAL GREETING ===== */
+
+.greeting-section {
+  max-width: 550px;
+  min-height: 75vh;
+  padding: 35px 22px;
+  margin: 0 auto;
+  text-align: center;
+  border: 1px solid #b58b59;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 50% 30%, #24457566, transparent 65%),
+    linear-gradient(145deg, #142440, #050b1b);
+  box-shadow: 0 0 45px #d7a75a20;
+}
+
+.greeting-content {
+  padding: 20px 5px;
+}
+
+.greeting-star {
+  color: #f2d39c;
+  font-size: 45px;
+  margin-top: 25px;
+  text-shadow: 0 0 25px #f2d39c;
+  animation: heartbeat 2s infinite;
+}
+
+.greeting-content h1 {
+  color: #f7e7c9;
+  font-size: clamp(34px, 9vw, 52px);
+  margin-top: 20px;
+}
+
+.greeting-content h2 {
+  color: #e5bd80;
+  font-size: clamp(55px, 14vw, 78px);
+  font-weight: normal;
+  letter-spacing: 5px;
+  margin-top: 5px;
+}
+
+.greeting-line {
+  width: 100px;
+  height: 1px;
+  margin: 25px auto;
+  background: #d7b77f;
+}
+
+.dear {
+  color: #f1d7a9;
+  font-size: 19px;
+  margin: 25px 0;
+}
+
+.greeting-message {
+  color: #c2cce0;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.greeting-message p {
+  margin-bottom: 15px;
+}
+
+.greeting-sign {
+  color: #e6c38d;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-top: 25px;
+}
+
+.greeting-footer {
+  color: #aab7cd;
+  font-size: 11px;
+  font-style: italic;
+  margin-top: 30px;
+}
+
+/* Replay */
+.replay-journey-btn {
+  margin-top: 30px;
+  padding: 15px 28px;
+  border: 1px solid #c39a60;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #182b49, #091326);
+  color: #f1d5a5;
+  font-size: 11px;
+  letter-spacing: 3px;
+  cursor: pointer;
+}
+
+.replay-journey-btn:active {
+  transform: scale(.95);
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 600px) {
+  .diary-section {
+    padding: 25px 12px;
+  }
+
+  .diary-book {
+    min-height: 430px;
+  }
+
+  .diary-page {
+    min-height: 405px;
+    padding: 22px 16px;
+  }
+
+  .diary-message {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .diary-page h2 {
+    font-size: 22px;
+  }
+
+  .greeting-section {
+    width: 100%;
+  }
+}
+
+/* FINAL CLOSING SCENE */
+
+.closing-section {
+  display: none;
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 45px 22px;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 40%, #19345b 0%, transparent 65%),
+    linear-gradient(180deg, #071226, #020611);
+  border: 1px solid #b58b59;
+  border-radius: 12px;
+}
+
+.closing-section.show {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: closingReveal 2s ease both;
+}
+
+.closing-stars {
+  color: #e8c77b;
+  font-size: 18px;
+  letter-spacing: 9px;
+  animation: closingTwinkle 3s infinite alternate;
+}
+
+.closing-content {
+  position: relative;
+  z-index: 2;
+  margin: auto 0;
+}
+
+.closing-star {
+  color: #f5d99b;
+  font-size: 65px;
+  margin: 25px 0;
+  text-shadow: 0 0 15px #f5d99b, 0 0 45px #d7a75a;
+  animation: closingGlow 3s infinite alternate;
+}
+
+.closing-content h2 {
+  color: #f7e7c9;
+  font-size: clamp(30px, 8vw, 43px);
+  font-weight: normal;
+  margin: 25px 0;
+}
+
+.closing-divider {
+  width: 90px;
+  height: 1px;
+  margin: 25px auto;
+  background: #d7b77f;
+  box-shadow: 0 0 12px #d7b77f;
+}
+
+.closing-message {
+  max-width: 420px;
+  margin: 0 auto;
+  color: #c2cce0;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.closing-message p {
+  margin-bottom: 22px;
+}
+
+.closing-content h3 {
+  color: #e8c77b;
+  font-size: 23px;
+  font-weight: normal;
+  margin-top: 35px;
+}
+
+.closing-sign {
+  color: #f2d39c;
+  font-size: 17px;
+  margin-top: 15px;
+}
+
+.closing-footer {
+  color: #aab7cd;
+  font-size: 12px;
+  font-style: italic;
+  margin-top: 30px;
+}
+
+.closing-bottom {
+  color: #d7b77f;
+  font-size: 12px;
+  letter-spacing: 5px;
+  margin-top: 30px;
+}
+
+@keyframes closingReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes closingGlow {
+  from {
+    opacity: .65;
+    text-shadow: 0 0 10px #f5d99b;
+  }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 25px #f5d99b,
+                 0 0 60px #d7a75a;
+  }
+}
+
+@keyframes closingTwinkle {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 380px) {
+  .closing-section {
+    padding: 35px 16px;
+  }
+
+  .closing-message {
+    font-size: 14px;
+  }
+}
+/* CLOSE JOURNEY BUTTON */
+
+.close-journey-btn {
+  margin-top: 35px;
+  padding: 14px 25px;
+  border: 1px solid #d7b77f;
+  border-radius: 5px;
+  background: transparent;
+  color: #f2d39c;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .4s ease;
+}
+
+.close-journey-btn:active {
+  background: #d7b77f;
+  color: #071226;
+  box-shadow: 0 0 25px #d7b77f88;
+}
+
+.close-note {
+  display: none;
+  color: #c2cce0;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 20px;
+  animation: fadeUp 1s ease both;
+}
+
+.close-note.show {
+  display: block;
+}

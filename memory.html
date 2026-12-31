@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Memory Lane</title>
+  <link rel="stylesheet" href="memory.css">
+</head>
+<body>
+
+  <div class="stars"></div>
+  <div class="ambient-glow"></div>
+
+  <main class="memory-container">
+
+    <header class="top-header">
+      <p class="eyebrow">CHAPTER 01 · A LITTLE LOOK BACK</p>
+      <h1>Little <span>Memory Lane</span></h1>
+      <p class="intro">
+        Some moments may seem ordinary,<br>
+        but they quietly become memories.
+      </p>
+    </header>
+
+    <section id="memoryStage" class="memory-stage">
+
+      <div class="photo-frame">
+        <div class="photo-placeholder" id="photoPlaceholder">
+          <span>✦</span>
+          <p>A LITTLE MOMENT</p>
+          <small>Your photo will appear here</small>
+        </div>
+        <img id="memoryPhoto" alt="Memory photograph">
+        <div class="photo-number" id="photoNumber">01 / 10</div>
+      </div>
+
+      <div class="memory-caption">
+        <p class="memory-label">A MOMENT TO REMEMBER</p>
+        <h2 id="captionTitle">A Little Moment</h2>
+        <p id="captionText">
+          Every picture has a little story of its own.
+        </p>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p id="progressText">01 OF 10 MEMORIES</p>
+      </div>
+
+      <button id="nextBtn">NEXT MEMORY <span>→</span></button>
+
+    </section>
+
+    <section id="albumStage" class="album-stage hidden">
+      <div class="album-symbol">✧</div>
+      <p class="eyebrow">THE LITTLE COLLECTION</p>
+      <h2>Ten Little <span>Moments</span></h2>
+      <p class="album-intro">
+        Different moments, one little collection<br>
+        of memories from 2026.
+      </p>
+
+      <div class="album-grid" id="albumGrid"></div>
+
+      <p class="album-note">
+        And that's how a few moments become memories.
+      </p>
+
+      <button id="continueBtn">
+        CONTINUE THE JOURNEY <span>→</span>
+      </button>
+    </section>
+
+    <footer>MADE WITH A LITTLE THOUGHT · 2026</footer>
+
+  </main>
+
+  <script src="memory.js"></script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8 Little Wishes</title>
+  <link rel="stylesheet" href="wishes.css">
+</head>
+<body>
+
+  <div class="stars"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="page">
+
+    <section class="wish-section" id="wishSection">
+      <p class="eyebrow">A LITTLE COLLECTION OF GOOD WISHES</p>
+      <h1>8 Little Wishes <span>♡</span></h1>
+      <p class="intro">
+        Eight little hearts, each carrying a wish for your new year.
+        Tap them one by one and discover what's inside.
+      </p>
+
+      <div class="heart-stage" id="heartStage">
+
+  <svg class="heart-outline" viewBox="0 0 390 340"
+       xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M195 310
+         C155 270 35 190 35 110
+         C35 55 95 25 145 55
+         C170 70 185 90 195 110
+         C205 90 220 70 245 55
+         C295 25 355 55 355 110
+         C355 190 235 270 195 310 Z"
+      fill="none"
+      stroke="#d98eae"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-dasharray="5 8"
+    />
+  </svg>
+
+  <button class="heart-node" data-index="0"
+    style="--x:26%;--y:17%" aria-label="Wish 1">♡</button>
+
+  <button class="heart-node" data-index="1"
+    style="--x:50%;--y:29%" aria-label="Wish 2">♡</button>
+
+  <button class="heart-node" data-index="2"
+    style="--x:74%;--y:17%" aria-label="Wish 3">♡</button>
+
+  <button class="heart-node" data-index="3"
+    style="--x:90%;--y:42%" aria-label="Wish 4">♡</button>
+
+  <button class="heart-node" data-index="4"
+    style="--x:70%;--y:69%" aria-label="Wish 5">♡</button>
+
+  <button class="heart-node" data-index="5"
+    style="--x:50%;--y:88%" aria-label="Wish 6">♡</button>
+
+  <button class="heart-node" data-index="6"
+    style="--x:30%;--y:69%" aria-label="Wish 7">♡</button>
+
+  <button class="heart-node" data-index="7"
+    style="--x:10%;--y:42%" aria-label="Wish 8">♡</button>
+
+      </div>
+      <p class="progress" id="progress">0 / 8 WISHES DISCOVERED</p>
+      <p class="instruction" id="instruction">Your first little wish is waiting...</p>
+    </section>
+
+    <section class="message-overlay" id="messageOverlay">
+      <div class="message-card">
+        <p class="eyebrow" id="messageNumber">WISH 01</p>
+        <div class="message-heart">♡</div>
+        <h2 id="messageTitle">A little wish</h2>
+        <p id="messageText"></p>
+        <button id="nextWishBtn" class="gold-button">CONTINUE <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="friend-section" id="friendSection">
+      <p class="eyebrow">ONE LITTLE QUESTION</p>
+      <h2>As a Friend...</h2>
+      <p class="friend-intro">
+        Before this little journey ends, there's something I'd love to ask.
+      </p>
+
+      <div class="question-card">
+        <p class="question">
+          What would you wish for yourself, for me, and for our friendship in 2027?
+        </p>
+
+        <p class="honest-note">
+          Share only what you feel comfortable sharing.
+          Your answer will be sent to Ujjwal through a private Google Sheet.
+        </p>
+
+        <textarea id="friendAnswer" maxlength="1200"
+          placeholder="Write your thoughts here..."></textarea>
+
+        <p class="form-status" id="formStatus"></p>
+
+        <button class="gold-button submit-button" id="submitBtn">
+          SEND MY THOUGHTS <span>→</span>
+        </button>
+
+        <button class="skip-button" id="skipBtn">
+          SKIP THIS QUESTION
+        </button>
+      </div>
+    </section>
+
+    
+<!-- FINISH SECTION -->
+<section class="finish-section" id="finishSection">
+  <div class="finish-heart">♥</div>
+  <p class="eyebrow">A LITTLE JOURNEY, A LOT OF GOOD WISHES</p>
+  <h2>That Was For You, Trisha.</h2>
+  <p>May 2027 bring you countless reasons to smile.</p>
+
+  <button class="gold-button" id="finishBtn" type="button">
+    THE FINAL CHAPTER <span>→</span>
+  </button>
+</section>
+
+
+<!-- DIARY INTRO SCREEN -->
+<section class="diary-intro" id="diaryIntro">
+  <p class="eyebrow">THE FINAL CHAPTER</p>
+
+  <h2>A Little Diary...</h2>
+  <p class="intro-subtitle">Some memories deserve to be kept forever.</p>
+
+  <button class="diary-open-btn" id="diaryOpenBtn" type="button">
+    <span class="diary-book-icon">
+      <span class="book-star">✦</span>
+      <span class="book-title">MY<br>DIARY</span>
+      <span class="book-line"></span>
+      <span class="book-heart">♡</span>
+    </span>
+    <span class="open-hint">TAP TO OPEN</span>
+  </button>
+
+  <p class="intro-footer">A few words, just for you...</p>
+</section>
+
+    
+<!-- DIARY SECTION -->
+<section class="diary-section" id="diarySection">
+
+  <div class="diary-heading">
+    <p class="eyebrow">A FEW WORDS FROM THE HEART</p>
+    <h2>A Little Diary...</h2>
+    <p>Some thoughts are worth keeping.</p>
+  </div>
+
+  <div class="diary-book" id="diaryBook">
+
+    <!-- PAGE 1 -->
+    <article class="diary-page active" data-page="0">
+      <p class="diary-number">01</p>
+      <h2>A Little Thought...</h2>
+      <div class="diary-message">
+        <p>জানি না, এই কথাগুলো কীভাবে শুরু করব...</p>
+
+        <p>সারা বছরে হয়তো আমি অনেক ভুল করেছি.. কিন্তু  বিশ্বাস কর তোর বা তোদের সাথে কোন খারাপ ব্যবহার করার ইচ্ছা আমার ছিল না... কখনো কখনো তো মনে হয়েছিল হয়তো তোদের বন্ধু হয়ে উঠতে পারলাম না আমি</p>
+
+        <p>তবুও, তোরা হয়তো আমাকে খারাপ ভেবেছিস.. কিন্তু তারপরেও আমাকে মাফ করে দিয়েছিস এতে আমি খুবই খুশি</p>
+
+        <p>কিছু মানুষ জীবনে আসে, আর অজান্তেই অনেক সুন্দর স্মৃতির অংশ হয়ে যায়। তুইও বা তোরা  তেমনই একজন।</p>
+      </div>
+      <p class="diary-sign">— Ujjwal</p>
+    </article>
+
+    <!-- PAGE 2 -->
+    <article class="diary-page" data-page="1">
+      <p class="diary-number">02</p>
+      <h2>Someone Special...</h2>
+      <div class="diary-message">
+        <p>স্বপ্ন, অঙ্কিতা এবং বিশেষ করে তুই সেই ছোটবেলার বন্ধু.. তুই বা তোরা আমার কাছে খুব স্পেশাল ছিলিস আসিস এবং থাকবি</p>
+
+        <p>হয়তো সবসময় সেটা বলা হয় না, হয়তো প্রতিদিন কথার মধ্যেও প্রকাশ পায় না।</p>
+
+        <p>কিন্তু তোর বা তোদের সঙ্গে কাটানো ছোট ছোট মুহূর্তগুলো, হাসি-ঠাট্টা আর কথাগুলো আমার কাছে সত্যিই সুন্দর স্মৃতি।</p>
+
+        <p>আমি চাই, আমাদের এই বন্ধুত্বটা এভাবেই সুন্দর থাকুক।</p>
+      </div>
+      <p class="diary-sign">— With warm wishes</p>
+    </article>
+
+    <!-- PAGE 3 -->
+    <article class="diary-page" data-page="2">
+      <p class="diary-number">03</p>
+      <h2>A Fresh Beginning...</h2>
+      <div class="diary-message">
+        <p>নতুন বছর শুরু হওয়ার আগে শুধু এটুকুই বলতে চাই—</p>
+
+        <p>আগের বছরের সমস্ত ভুল বোঝাবুঝি, রাগ, অভিমান আর খারাপ মুহূর্তগুলো আমরা পেছনে ফেলে আসি।</p>
+
+        <p>নতুন বছরটা হোক একটা নতুন শুরু।</p>
+
+        <p>আমি চাই, আমরা এভাবেই বন্ধু হয়ে থাকতে পারি। সব সময় হয়তো কথা হয়না, কিন্তু বন্ধুত্বের এই সুন্দর জায়গাটা যেন কখনো হারিয়ে না যায়।</p>
+      </div>
+      <p class="diary-sign">— A New Beginning</p>
+    </article>
+
+    <!-- PAGE 4 -->
+    <article class="diary-page" data-page="3">
+      <p class="diary-number">04</p>
+      <h2>My Wishes For You...</h2>
+      <div class="diary-message">
+        <p>আর বেশি কিছু বলব না...</p>
+
+        <p>ভালো থাকিস, সবসময় হাসিখুশি থাকিস।</p>
+
+        <p>তোর জীবনের প্রতিটি স্বপ্ন পূরণ হোক। তুই যা হতে চাস, যা অর্জন করতে চাস—সবকিছুর জন্য অনেক অনেক শুভকামনা রইল।</p>
+
+        <p>তোর আগামী দিনগুলো ভরে উঠুক অসংখ্য সুন্দর মুহূর্ত, নতুন স্বপ্ন, আনন্দ আর সাফল্যে।</p>
+
+        <p>জীবন তোকে অনেক ভালো কিছু উপহার দিক।</p>
+
+        <p>আর হ্যাঁ, নিজের হাসিটা কখনো হারিয়ে ফেলিস না!</p>
+      </div>
+      <p class="diary-sign">তোর বন্ধু,<br>উজ্জ্বল</p>
+    </article>
+
+  </div>
+
+  <p class="diary-page-count" id="diaryPageCount">01 / 04</p>
+
+  <div class="diary-controls">
+    <button class="diary-button" id="diaryPrev" type="button">
+      ← PREVIOUS
+    </button>
+
+    <button class="diary-button" id="diaryNext" type="button">
+      NEXT →
+    </button>
+
+    <button class="gold-button" id="diaryFinish" type="button" style="display:none">
+      A FINAL WISH →
+    </button>
+  </div>
+
+</section>
+
+
+<!-- FINAL GREETING SECTION -->
+<section class="greeting-section" id="greetingSection">
+
+  <div class="greeting-content">
+    <p class="eyebrow">A NEW CHAPTER BEGINS</p>
+
+    <div class="greeting-star">✦</div>
+
+    <h1>Happy New Year</h1>
+    <h2>2027</h2>
+
+    <div class="greeting-line"></div>
+
+    <p class="dear">Dear Trisha,</p>
+
+    <div class="greeting-message">
+      <p>নতুন বছর তোর জীবনে বয়ে আনুক অফুরন্ত আনন্দ, শান্তি, সাফল্য আর অসংখ্য সুন্দর মুহূর্ত।</p>
+
+      <p>প্রতিটি দিন হোক নতুন আশায় ভরা।</p>
+
+      <p>সবসময় ভালো থাকিস।</p>
+    </div>
+
+    <p class="greeting-sign">
+      তোর প্রিয় বন্ধু,<br>
+      উজ্জ্বল
+    </p>
+
+
+
+    
+    <p class="greeting-footer">
+      With lots of love, care and warm wishes...
+    </p>
+
+  </div>
+
+</section>
+
+    
+<!-- FINAL CLOSING SCENE -->
+<section class="closing-section" id="closingSection">
+
+  <div class="closing-stars">✦　 ·　 ✧　 ·　 ✦</div>
+
+  <div class="closing-content">
+
+    <div class="closing-star">✦</div>
+
+    <p class="eyebrow">THE END OF A LITTLE JOURNEY</p>
+
+    <h2>And That's not the End...It's the Beginning of new journey</h2>
+
+    <div class="closing-divider"></div>
+
+    <div class="closing-message">
+      <p>
+        Some moments may be small,
+        but the memories they leave behind
+        can stay beautiful for a long time.
+      </p>
+
+      <p>
+        Thank you for being a part
+        of this little journey.
+      </p>
+    </div>
+
+    <h3>Thank You, Trisha.</h3>
+
+    <p class="closing-sign">
+      — Ujjwal
+    </p>
+
+    <p class="closing-footer">
+      With warm wishes, always...
+    </p>
+
+<button class="close-journey-btn" id="closeJourneyBtn">
+  CLOSE THIS JOURNEY ✦
+</button>
+
+<p class="close-note" id="closeNote">
+  Thank you for being here. You can close this tab now. ✨
+</p>
+    
+  </div>
+
+  <div class="closing-bottom">✧ 2027 ✧</div>
+ 
+</section>
+
+
+  </main>
+
+  <script src="wishes.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050817">
+  <title>A Little Surprise | 2027</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="star-field" id="starField"></div>
+  <div class="nebula nebula-one"></div>
+  <div class="nebula nebula-two"></div>
+  <div class="particles" id="particles"></div>
+
+  <main class="gate-screen" id="gateScreen">
+
+    <div class="top-label">
+      <span class="live-dot"></span>
+      A PRIVATE LITTLE MYSTERY
+    </div>
+
+    <div class="lock-container">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="orbit orbit-three"></div>
+
+      <div class="lock-icon">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M30 43V29C30 17 38 10 50 10C62 10 70 17 70 29V43"
+            stroke="#E8C77B" stroke-width="5" stroke-linecap="round"/>
+          <rect x="17" y="40" width="66" height="49" rx="10"
+            fill="#17294C" stroke="#E8C77B" stroke-width="3"/>
+          <circle cx="50" cy="60" r="6" fill="#F5DFA5"/>
+          <path d="M50 66V76" stroke="#F5DFA5" stroke-width="4"
+            stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
+
+    <h1>
+      Something Special
+      <span>Awaits You...</span>
+    </h1>
+
+    <p class="main-subtitle">
+      But before you discover it,<br>
+      you'll have to crack this Secret Lock.
+    </p>
+
+    <section class="password-card">
+
+      <div class="card-heading">
+        <span class="card-line"></span>
+        <span>SECRET ACCESS</span>
+        <span class="card-line"></span>
+      </div>
+
+      <label for="password">ENTER YOUR PASSWORD</label>
+
+      <div class="input-wrap">
+        <input
+          type="password"
+          id="password"
+          placeholder="Your secret guess..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="button" id="togglePassword" aria-label="Show password">◉</button>
+      </div>
+
+      <button class="unlock-btn" id="unlockBtn">
+        CRACK THE LOCK <span>→</span>
+      </button>
+
+      <p class="message" id="message" aria-live="polite"></p>
+
+      <button class="hint-btn" id="hintBtn">
+        <span>?</span> Need a Hint?
+      </button>
+
+      <div class="hint-area" id="hintArea">
+
+        <div class="hint-intro">
+          <span class="intro-icon">✦</span>
+          <p>
+            Your password is the name of someone.
+            Four clues will help you discover who that person is.
+            Read carefully, connect the hints and guess the name.
+            <strong>That name is your password!</strong>
+          </p>
+        </div>
+
+        <div class="clue-progress">
+          <span id="clueProgress">CLUE 01 / 04</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="clue-box" id="clueBox">
+          <span class="clue-label">IDENTITY DETECTIVE</span>
+          <h2 id="clueTitle">CLUE 01</h2>
+          <p id="clueText"></p>
+
+          <button id="nextClue" class="next-clue-btn">
+            REVEAL NEXT CLUE →
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <p class="bottom-note">
+      SOME SECRETS ARE WORTH DISCOVERING
+    </p>
+
+  </main>
+
+  <section class="success-screen" id="successScreen">
+
+    <div class="success-content">
+
+      <div class="success-symbol">✦</div>
+
+      <p class="eyebrow">IDENTITY VERIFIED</p>
+
+      <h1>
+        The Gate
+        <span>Is Open.</span>
+      </h1>
+
+      <p class="success-subtitle">
+        You solved the mystery!<br>
+        Your little journey is about to begin...
+      </p>
+
+      <a href="welcome.html" class="welcome-continue">CONTINUE <span>→</span></a>
+
+      <div class="success-divider"></div>
+
+      <p class="bottom-note">
+        PREPARE FOR SOMETHING SPECIAL
+      </p>
+
+    </div>
+
+  </section>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
